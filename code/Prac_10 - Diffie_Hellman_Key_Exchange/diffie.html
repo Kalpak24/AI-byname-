@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diffie-Hellman Key Exchange</title>
+</head>
+<body>
+
+    <h2>Diffie-Hellman Key Exchange</h2>
+
+    <label>Enter Prime Number (P):</label>
+    <input type="number" id="p"><br><br>
+
+    <label>Enter Primitive Root (G):</label>
+    <input type="number" id="g"><br><br>
+
+    <label>Enter Alice Private Key:</label>
+    <input type="number" id="alice"><br><br>
+
+    <button onclick="exchange()">Generate Shared Key</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function power(base, exp, mod) {
+            let result = 1;
+
+            for (let i = 0; i < exp; i++) {
+                result = (result * base) % mod;
+            }
+
+            return result;
+        }
+
+        function exchange() {
+            let p = parseInt(document.getElementById("p").value);
+            let g = parseInt(document.getElementById("g").value);
+            let alicePrivate = parseInt(document.getElementById("alice").value);
+
+            // Bob private key (fixed)
+            let bobPrivate = 6;
+
+            // Alice public key
+            let alicePublic = power(g, alicePrivate, p);
+
+            // Bob public key
+            let bobPublic = power(g, bobPrivate, p);
+
+            // Shared secret
+            let aliceKey = power(bobPublic, alicePrivate, p);
+            let bobKey = power(alicePublic, bobPrivate, p);
+
+            document.getElementById("result").innerHTML =
+                "Alice Public Key: " + alicePublic + "<br>" +
+                "Bob Public Key: " + bobPublic + "<br>" +
+                "Alice Shared Key: " + aliceKey + "<br>" +
+                "Bob Shared Key: " + bobKey;
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Definition
+
+Diffie-Hellman Key Exchange is a cryptographic method used to securely exchange secret keys over a public network.
+
+Working Steps
+    1. Select prime number P
+    2. Select primitive root G
+    3. Alice chooses private key
+    4. Bob chooses private key
+    5. Alice computes public key:    A = G^a mod P
+    6. Bob computes public key:      B = G^b mod P
+    7. Shared secret:
+            K = B^a mod P
+            K = A^b mod P
+
+Both keys become same.
+
+Formula: 
+
+Public Key:
+A = G^a mod P
+B = G^b mod P
+
+Shared Secret:
+K = B^a mod P
+K = A^b mod P 
+-->
